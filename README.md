@@ -1,5 +1,8 @@
 # Soenneker.Cloudflare.Redis
 
+[![Docker Hub](https://img.shields.io/docker/pulls/soenneker/cloudflare-redis?style=for-the-badge&logo=docker&label=Docker%20Hub)](https://hub.docker.com/r/soenneker/cloudflare-redis)
+[![Docker publish workflow](https://img.shields.io/github/actions/workflow/status/soenneker/soenneker.cloudflare.redis/build-and-test.yml?branch=main&style=for-the-badge&label=Docker%20publish)](https://github.com/soenneker/soenneker.cloudflare.redis/actions/workflows/build-and-test.yml)
+
 Run a shared, in-memory Redis cache on Cloudflare Containers. The default deployment works without Spectrum. A loopback relay lets native Redis clients use the Worker's authenticated WebSocket endpoint. A Durable Object routes every connection to the same Redis instance.
 
 ## Deploy the cache

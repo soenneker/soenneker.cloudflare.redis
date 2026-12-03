@@ -36,7 +36,7 @@ def wait_ready():
 
 
 def main():
-    docker("build", "-t", IMAGE, "container")
+    docker("build", "--pull", "-t", IMAGE, "container")
     with TemporaryDirectory() as temp:
         cert, key = Path(temp) / "cert.pem", Path(temp) / "key.pem"
         subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",

@@ -20,15 +20,16 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@main
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@main
         with:
           dotnet-version: '11.0.x'
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@main
         with:
-          node-version: '26'
+          node-version: 'node'
+          check-latest: true
           cache: npm
       - run: npm ci
       - run: node --test test/image-update.test.js
