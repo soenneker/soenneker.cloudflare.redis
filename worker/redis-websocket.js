@@ -39,21 +39,26 @@ export async function upgradeRedis(request, env, ctx) {
         }
     }
 
+    function writeFailed() {
+        close(1011, "Redis connection closed");
+    }
+
     server.addEventListener("message", ({ data }) => {
         if (closed) return;
         if (!(data instanceof ArrayBuffer) || !data.byteLength) {
             close(1003, "Expected binary data");
             return;
         }
-        queued += data.byteLength;
+        const length = data.byteLength;
+        queued += length;
         if (queued > maxQueuedBytes) {
             close(1009, "Write queue full");
             return;
         }
         // The stream writer serializes writes in arrival order.
         writer.write(new Uint8Array(data)).then(
-            () => { queued -= data.byteLength; },
-            () => close(1011, "Redis connection closed"),
+            () => { queued -= length; },
+            writeFailed,
         );
     });
     server.addEventListener("close", () => close(1000, "Client disconnected"));
